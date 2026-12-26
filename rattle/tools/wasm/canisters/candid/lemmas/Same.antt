@@ -309,7 +309,7 @@ principal-inv : (e : «Type» → ℕ → Option (List ℕ × ℕ)) (types : Typ
   → (y : List ℕ) × (x ≡ 1 ∷ y) × Counted a v y
 principal-inv e types a n v x c h =
     elim (matches e types a n (Ok (Shape.Primitive «Type».Principal)) v (x, c) h) [
-      inl p ↦ 
+      inl p ↦
         let k = enc-principal e types a n p.0 p.1 x c (rw p.3 at h) in
         (uleb p.1 ++ k.0, k.2, (k.0, rw p.3 k.1, rw k.3 refl, rw p.3 refl, rw p.3 refl, rw p.3 refl))
     | inr (inl p) ↦ absurd (cc (p.2))
@@ -334,7 +334,7 @@ text-inv e types a n v x c h =
     | inr (inr (inr (inr (inl p)))) ↦ absurd (cc (p.4))
     | inr (inr (inr (inr (inr (inl p))))) ↦ absurd (cc (rw (← type-of p.2) at p.3))
     | inr (inr (inr (inr (inr (inr (inl p)))))) ↦ absurd (cc (p.4))
-    | inr (inr (inr (inr (inr (inr (inr (inl p))))))) ↦ 
+    | inr (inr (inr (inr (inr (inr (inr (inl p))))))) ↦
         let k = enc-text e types a n p.0 p.1 x c (rw p.3 at h) in
         (k.0, rw p.3 k.1, rw k.3 k.2, rw p.3 refl, rw p.3 refl, rw p.3 refl)
     | inr (inr (inr (inr (inr (inr (inr (inr (inl p)))))))) ↦ absurd (cc (p.3))
@@ -353,7 +353,7 @@ vec-inv : (e : «Type» → ℕ → Option (List ℕ × ℕ)) (types : Types) (a
 vec-inv e types a n inner v x c h =
     elim (matches e types a n (Ok (Shape.Vec inner)) v (x, c) h) [
       inl p ↦ absurd (cc (p.2))
-    | inr (inl p) ↦ 
+    | inr (inl p) ↦
         let q : inner ≡ «Type».Nat8 = vec-of p.2 in
         let k = enc-blob e types a n p.0 p.1 x c (rw (q, p.3) at h) in
         inl (q, (k.0, rw p.3 k.1, rw k.3 k.2, rw p.3 refl, rw p.3 refl, rw p.3 refl))
@@ -363,7 +363,7 @@ vec-inv e types a n inner v x c h =
     | inr (inr (inr (inr (inr (inl p))))) ↦ absurd (cc (p.2))
     | inr (inr (inr (inr (inr (inr (inl p)))))) ↦ absurd (cc (p.4))
     | inr (inr (inr (inr (inr (inr (inr (inl p))))))) ↦ absurd (cc (p.2))
-    | inr (inr (inr (inr (inr (inr (inr (inr (inl p)))))))) ↦ 
+    | inr (inr (inr (inr (inr (inr (inr (inr (inl p)))))))) ↦
         let k = enc-list e types a n inner p.1 p.2 x c (rw p.4 at h) in
         inr (p.1, p.2, p.4, k.0, k.1, k.2, k.3, k.4)
     | inr (inr (inr (inr (inr (inr (inr (inr (inr p)))))))) ↦ absurd (cc (p.1))
@@ -378,7 +378,7 @@ opt-inv e types a n inner v x c h =
       inl p ↦ absurd (cc (p.2))
     | inr (inl p) ↦ absurd (cc (p.2))
     | inr (inr (inl p)) ↦ inl (p.2, enc-absent e types a n inner x c (rw p.2 at h))
-    | inr (inr (inr (inl p))) ↦ 
+    | inr (inr (inr (inl p))) ↦
         let k = enc-present e types a n inner p.1 x c (rw p.3 at h) in
         inr (p.1, p.3, k.0, k.1, k.2, k.3)
     | inr (inr (inr (inr (inl p)))) ↦ absurd (cc (p.4))
@@ -398,7 +398,7 @@ record-inv e types a n first count v x c h =
     | inr (inl p) ↦ absurd (cc (p.2))
     | inr (inr (inl p)) ↦ absurd (cc (p.1))
     | inr (inr (inr (inl p))) ↦ absurd (cc (p.2))
-    | inr (inr (inr (inr (inl p)))) ↦ 
+    | inr (inr (inr (inr (inl p)))) ↦
         let k = enc-record e types a n first count p.2 p.3 x c (rw p.5 at h) in
         (p.2, rw (p.5, k.0) refl, k.2, rw k.4 k.3)
     | inr (inr (inr (inr (inr (inl p))))) ↦ absurd (cc (p.2))
@@ -420,7 +420,7 @@ variant-inv e types a n first count v x c h =
     | inr (inr (inr (inl p))) ↦ absurd (cc (p.2))
     | inr (inr (inr (inr (inl p)))) ↦ absurd (cc (p.4))
     | inr (inr (inr (inr (inr (inl p))))) ↦ absurd (cc (p.2))
-    | inr (inr (inr (inr (inr (inr (inl p)))))) ↦ 
+    | inr (inr (inr (inr (inr (inr (inl p)))))) ↦
         let k = enc-variant e types a n first count p.2 p.3 x c (rw p.5 at h) in
         (p.2, p.3, p.5, k.1, k.2, k.3, k.4, k.5, k.6)
     | inr (inr (inr (inr (inr (inr (inr (inl p))))))) ↦ absurd (cc (p.2))

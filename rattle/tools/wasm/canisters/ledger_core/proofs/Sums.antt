@@ -120,4 +120,3 @@ mod _ {A : Type 0} where
   nonzero-removed query (first ∷ rest) all =
       nonzero-removed-step (query first.0) first rest (altered query None None rest) all
         (nonzero-removed query rest all.1)
-

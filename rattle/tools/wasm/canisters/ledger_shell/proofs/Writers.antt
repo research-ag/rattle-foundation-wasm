@@ -494,4 +494,3 @@ one-case B a m b r q inner n ty field case k x has at one okr cased okq =
     let w = one inner has okr in
     let v = cased n k (one_nat field x) at w.0 okq in
     (v.0, grows-trans a m b w.1 v.1)
-

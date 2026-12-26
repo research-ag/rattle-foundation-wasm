@@ -155,7 +155,7 @@ impl-Decoder-functions-loop-k-preserved known =
     ]
 
 pub impl-Decoder-functions-returns-else-entry-clause-agrees {𝓁} : impl-Decoder-functions-returns-else-entry-clause-agrees-goal {𝓁}
-impl-Decoder-functions-returns-else-entry-clause-agrees known = 
+impl-Decoder-functions-returns-else-entry-clause-agrees known =
     let entries = known.args.self.now.wire.entries in
     let methods = known.args.methods.now in
     let below : known.loop-k.k < length methods = omega (known.loop-k-test.is, known.len.ensures.value) in

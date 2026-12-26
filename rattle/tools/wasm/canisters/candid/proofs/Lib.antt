@@ -865,7 +865,7 @@ put_value-returns-clause-writes known bs cost h =
         let dd : 65 - (depth + 1) ≡ 64 - depth = omega (known.if-depth-gt64.is) in
         let w = way.put_value-in-Present.ensures.writes r.0 r.1 (rw dd r.2) in
         ( grind (way.value-is, w.0), grind (w.1, way.push-in-Present.ensures.value, r.3, append_assoc) )
-    | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way))))))))))))) ↦ 
+    | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way))))))))))))) ↦
         let inv = way.loop-k-in-Record.invariant in
         let r = inv.2 bs cost h in
         let done = r.4 (omega (inv.0, way.loop-k-in-Record-test.is)) in
