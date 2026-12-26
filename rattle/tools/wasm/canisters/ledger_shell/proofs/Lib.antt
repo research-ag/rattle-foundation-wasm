@@ -101,8 +101,8 @@ from Rattle.ledger_shell.crate.proofs.Writers use
 from Rattle.ledger_shell.crate.needs use
     account_reply-returns-goal, account_value-loop-i-preserved-goal, account_value-returns-goal,
     entry-returns-goal, error_case-returns-goal, error_value-returns-goal,
-    icrc1_transfer-returns-clause-replied-goal, metadata_reply-returns-goal, one_field-returns-goal,
-    standards_reply-returns-goal, transfer_reply-returns-goal
+    icrc1_transfer-returns-clause-replied-goal, metadata_reply-returns-goal, one_field-returns-clause-done-goal,
+    one_field-returns-goal, standards_reply-returns-goal, transfer_reply-returns-goal
 from Rattle.candid.specs use Grows
 from Rattle.candid.specs.Lemmas.Header use get-some
 from native.List use drop, take, take-length
@@ -609,6 +609,19 @@ one_field-returns known n one ok =
     let same : length m.nodes ≡ n = cc (r.0, ok) in
     (subst (λ x. Holds b x (Tree.Record (Trees.More (Tree.Nat known.args.number) Trees.End))) same r.1,
      grows-trans a m b number.1 r.2)
+
+-- That there is a node, by the same lemma. The default tactic proved this goal with the AnTT of Anthropic's tree
+-- and doesn't with the one of v0.1.0-preview.3, so it is answered here.
+pub one_field-returns-clause-done {𝓁} : one_field-returns-clause-done-goal {𝓁}
+one_field-returns-clause-done known one =
+    let a = known.args.values.old in
+    let m = known.borrow-nat.new in
+    let e = known.nat-number.ensures.value in
+    let number = nat-holds a m known.nat-number.result known.args.number e in
+    let r = named-one (λ p. hash_of p.0.now) (λ p. p.1) known.args.built.now.types known.args.ty one.0 one.1
+        (known.args.name, known.nat-number.result) m known.args.values.new known.record_named.result
+        (Tree.Nat known.args.number) one.2 one.3 one.4 e.4 known.record_named.ensures.fills number.0 in
+    (length m.nodes, r.0)
 
 pub error_case-returns {𝓁} : error_case-returns-goal {𝓁}
 error_case-returns known n k tree at held ok =
